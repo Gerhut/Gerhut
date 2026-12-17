@@ -16,6 +16,11 @@ async function main (alphaVantageAPIKey) {
   const data = await response.json()
   const meta = data['Meta Data']
   const series = data['Time Series (Daily)']
+  if (!series) {
+    throw Error('Alpha Vantage returned no time series: ' +
+      (data.Information || data.Note || data['Error Message'] ||
+       JSON.stringify(data).slice(0, 200)))
+  }
   const times = Object.keys(series).sort()
   const prices = times.map(function (time) {
     const price = Number(series[time]['4. close'])
