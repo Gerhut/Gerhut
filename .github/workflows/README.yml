@@ -12,6 +12,8 @@ jobs:
     - uses: actions/checkout@v3
     - id: msft-stock
       uses: ./.github/actions/msft-stock
+      env:
+        ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
     outputs:
       chart: ${{ steps.msft-stock.outputs.chart }}
 
